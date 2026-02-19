@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+        }
+        .invoice-box {
+            width: 100%;
+            padding: 20px;
+        }
+        h2 {
+            text-align: center;
+            color: #0d6efd;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        td, th {
+            padding: 8px;
+            border: 1px solid #ccc;
+        }
+        th {
+            background: #f1f5f9;
+        }
+        .total {
+            text-align: right;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<div class="invoice-box">
+
+    <h2>⚡ Electricity Bill Invoice</h2>
+
+    <p><b>Invoice No:</b> <span th:text="${invoiceNo}"></span></p>
+    <p><b>Date:</b> <span th:text="${date}"></span></p>
+
+    <table>
+        <tr>
+            <th>Customer Name</th>
+            <td th:text="${customerName}"></td>
+        </tr>
+        <tr>
+            <th>Meter Number</th>
+            <td th:text="${meterNumber}"></td>
+        </tr>
+        <tr>
+            <th>Bill Month</th>
+            <td th:text="${month}"></td>
+        </tr>
+        <tr>
+            <th>Units Consumed</th>
+            <td th:text="${units}"></td>
+        </tr>
+        <tr>
+            <th>Rate / Unit</th>
+            <td>₹ <span th:text="${rate}"></span></td>
+        </tr>
+        <tr>
+            <th>Total Amount</th>
+            <td>₹ <span th:text="${total}"></span></td>
+        </tr>
+        <tr>
+            <th>Payment Status</th>
+            <td style="color:green;"><b>PAID</b></td>
+        </tr>
+    </table>
+
+    <p class="total">Thank you for your payment 🙏</p>
+
+</div>
+
+</body>
+</html>

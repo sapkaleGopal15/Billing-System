@@ -1,0 +1,230 @@
+
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{parent :: base(~{::#content}, ~{::title})}">
+
+<head>
+    <title>Meter Reading | Pay Now</title>
+    <link rel="stylesheet" th:href="@{/css/meterReadingPay.css}">
+</head>
+
+<body>
+<div id="content">
+
+    <!-- PAGE TITLE -->
+    <div class="page-title">
+        <h1>Meter Reading Payment</h1>
+        <span class="user">👤 Admin</span>
+    </div>
+
+    <!-- CUSTOMER DETAILS CARD -->
+    <div class="card">
+        <h2>Customer Meter Details</h2>
+
+        <div class="details-grid">
+            <div><b>Meter Number:</b> <span th:text="${bill.meterNumber}"></span></div>
+            <div><b>Customer Name:</b> <span th:text="${bill.holderName}"></span></div>
+            <div><b>Month:</b> <span th:text="${bill.month + ' ' + bill.year}"></span></div>
+            <div><b>Units Consumed:</b> <span th:text="${bill.unit}"></span></div>
+            <div><b>Rate / Unit:</b> ₹<span th:text="${bill.unitAmount}"></span></div>
+            <div><b>GST:</b> ₹<span th:text="${bill.gst}"></span></div>
+            <div class="total"><b>Total Bill:</b> ₹<span th:text="${bill.amount}"></span></div>
+        </div>
+    </div>
+
+    <div class="card pay-card">
+    <h2>Pay Your Bill</h2>
+
+    <form th:action="@{/paymentProcess}" method="post">
+
+        <label>Payment Method</label>
+        <select name="paymentType" id="paymentMethod" required>
+            <option value="">Select Payment Method</option>
+            <option value="Cash">Cash</option>
+            <option value="UPI">UPI</option>
+            <option value="Card">Debit / Credit Card</option>
+            <option value="NetBanking">Net Banking</option>
+        </select>
+
+        <label>Amount</label>
+        <input type="text" th:value="'₹' + ${bill.amount}" readonly>
+
+        <button type="submit" class="pay-btn">💳 Pay Now</button>
+    </form>
+
+    <!-- 🔽 PAYMENT UI AREA -->
+    <div id="paymentUI">
+        <th:block th:if="${paymentType == 'UPI'}">
+            <div class="upi-box">
+                <h3>Scan & Pay (UPI)</h3>
+                <img src="/Images/myScanner.jpeg" width="30%" height="30%" alt="UPI QR Code">
+                <p>UPI ID: <b>sapkalegopal29@oksbi</b></p>
+                <form th:action="@{/payment-success}" method="get">
+                    <button class="confirm-btn" style="margin-left: 85px;">✅ Payment Done</button>
+                </form>
+            </div>
+        </th:block>
+        <th:block th:if="${paymentType == 'Card'}">
+            <div class="card-box">
+                <h3>Card Payment</h3>
+                <form th:action="@{/payment-success}" method="get">
+                <input type="number" minlength="16" maxlength="16" placeholder="Card Number" required>
+                <input type="text" placeholder="Card Holder Name" required>
+                <div class="row">
+                    <input type="text" placeholder="MM/YY" required>
+                    <input type="password" minlength="3" maxlength="3" placeholder="CVV" required>
+                </div>
+                <button class="confirm-btn">Pay ₹[[${bill.amount}]]</button>
+                </form>
+            </div>
+        </th:block>
+        <th:block th:if="${paymentType == 'NetBanking'}">
+            <div class="net-box">
+                <h3>Net Banking</h3>
+                <p>Net banking payment will be available soon 🚧</p>
+            </div>
+        </th:block>
+    </div>
+</div>
+
+
+    <style>
+        .page-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fff;
+    padding: 15px 25px;
+    margin-bottom: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,.08);
+}
+
+.page-title h1 {
+    font-size: 24px;
+    color: #000;
+}
+
+.card {
+    background: #fff;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(0,0,0,.08);
+}
+
+.card h2 {
+    color: #1e73ff;
+    margin-bottom: 20px;
+}
+
+.details-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.details-grid div {
+    font-size: 15px;
+}
+
+.total {
+    color: #1e73ff;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.pay-card form {
+    max-width: 450px;
+}
+
+.pay-card label {
+    margin-top: 15px;
+    display: block;
+}
+
+.pay-card input,
+.pay-card select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+.pay-btn {
+    margin-top: 25px;
+    width: 100%;
+    padding: 12px;
+    background: #1e73ff;
+    border: none;
+    color: white;
+    font-size: 16px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.pay-btn:hover {
+    background: #155ed1;
+}
+
+#paymentUI {
+    margin-top: 25px;
+}
+
+/* UPI */
+.upi-box {
+    text-align: center;
+    padding: 20px;
+    border: 2px dashed #1e73ff;
+    border-radius: 12px;
+}
+
+.upi-box img {
+    margin: 15px 0;
+}
+
+/* Card */
+.card-box input {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+}
+
+.card-box .row {
+    display: flex;
+    gap: 10px;
+}
+
+/* Buttons */
+.confirm-btn {
+    margin-top: 15px;
+    width: 100%;
+    padding: 12px;
+    background: #16a34a;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.confirm-btn:hover {
+    background: #15803d;
+}
+
+/* Net Banking */
+.net-box {
+    padding: 20px;
+    background: #fef3c7;
+    border-radius: 10px;
+}
+
+
+    </style>
+
+</div>
+</body>
+</html>
+

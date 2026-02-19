@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{parent :: base(~{::#content}, ~{::title})}">
+<head>
+    <title>Electricity Billing System - update Customer</title>
+
+</head>
+
+<body>
+<div id="content">
+
+
+    <div class="container">
+        
+    <!-- ✅ Success Message -->
+    <div th:if="${successMsg}"
+        class="toast success"
+        th:text="${successMsg}">
+    </div>
+
+    <!-- ❌ Error Message -->
+    <div th:if="${errorMsg}"
+        class="toast error"
+        th:text="${errorMsg}">
+    </div>
+
+        <h2>Update Customer</h2>
+
+        <form th:action="@{/update-customer}" th:object="${customer}" method="post" novalidate>
+
+        <input type="hidden" th:field="*{id}">
+
+        <!-- Customer Name -->
+        <label>Customer Name</label>
+        <div class="row">
+            <input type="text" placeholder="First Name" id="name" th:field="*{name}" required>
+            <p class="errorField" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></p>
+        </div>
+        
+        <!-- Meter Number -->
+        <label>Meter Number</label>
+        <input type="text" placeholder="Enter Meter Number" maxlength="10" th:field="*{meterNumber}" required>
+        <p class="errorField" th:if="${#fields.hasErrors('meterNumber')}" th:errors="*{meterNumber}"></p>
+
+        <!-- Mobile Number -->
+        <label>Mobile Number</label>
+        <input type="number" minlength="10" maxlength="10" placeholder="Enter Mobile Number" th:field="*{contact}" required>
+        <p class="errorField" th:if="${#fields.hasErrors('contact')}" th:errors="*{contact}"></p>
+
+        <!-- Adhar No. -->
+        <label>Adhar No.</label>
+        <input type="number" minlength="12" maxlength="12" th:field="*{adhar}" placeholder="Enter Adhar No." required>
+        <p class="errorField" th:if="${#fields.hasErrors('adhar')}" th:errors="*{adhar}"></p>
+
+        <!-- Address -->
+        <label>Address Line</label>
+        <input type="text" placeholder="House No, Street" th:field="*{address}" required>
+        <p class="errorField" th:if="${#fields.hasErrors('address')}" th:errors="*{address}"></p>
+
+        <label>State</label>
+        <input type="text" placeholder="State" th:field="*{state}" required>
+        <p class="errorField" th:if="${#fields.hasErrors('state')}" th:errors="*{state}"></p>
+
+        <label>District</label>
+        <input type="text" placeholder="District" th:field="*{district}" required>
+        <p class="errorField" th:if="${#fields.hasErrors('district')}" th:errors="*{district}"></p>
+
+        <label>Taluka</label>
+        <input type="text" placeholder="Taluka" th:field="*{subDistrict}" required>
+        <p class="errorField" th:if="${#fields.hasErrors('subDistrict')}" th:errors="*{subDistrict}"></p>
+
+        <label>Village</label>
+        <input type="text" placeholder="Village Name" th:field="*{village}" required>
+        <p class="errorField" th:if="${#fields.hasErrors('village')}" th:errors="*{village}"></p>
+
+        <label>Pin Code</label>
+        <input type="number" minlength="6" maxlength="6" placeholder="Pin Code" th:field="*{pincode}" required>
+        <p class="errorField" th:if="${#fields.hasErrors('pincode')}" th:errors="*{pincode}"></p>
+
+        <button type="submit">Update Customer</button>
+        </form>
+    </div>
+
+    <style>
+
+        .toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            color: white;
+            border-radius: 6px;
+            font-size: 16px;
+            animation: fade 3s forwards;
+        }
+
+        .success {
+            background: green;
+        }
+
+        .error {
+            background: red;
+        }
+
+        @keyframes fade {
+            0% {opacity:1;}
+            80% {opacity:1;}
+            100% {opacity:0;}
+        }
+
+        .container {
+            width: 500px;
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 6px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 10px;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+        }
+
+        .row {
+            display: flex;
+            gap: 10px;
+        }
+
+        .row input {
+            width: 100%;
+        }
+
+        .errorField {
+            color: red;
+            font-size: small;
+        }
+
+        button {
+            margin-top: 20px;
+            width: 100%;
+            padding: 10px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+
+</div>
+</body>
+</html>
+
+
+

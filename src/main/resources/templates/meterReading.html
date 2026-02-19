@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{parent :: base(~{::#content}, ~{::title})}">
+
+<head>
+    <title>Electricity Billing System - Meter Reading</title>
+</head>
+
+<body>
+<div id="content">
+
+    <div class="meter-container">
+
+        <!-- ✅ Success Message -->
+    <div th:if="${successMsg}"
+        class="toast success"
+        th:text="${successMsg}">
+    </div>
+
+    <!-- ❌ Error Message -->
+    <div th:if="${errorMsg}"
+        class="toast error"
+        th:text="${errorMsg}">
+    </div>
+
+        <h2>Enter Meter Reading</h2>
+
+        <form th:action="@{/calculate-bill}" th:object="${meterReading}" method="post" novalidate>
+
+            <label>Meter Number</label>
+            <input type="text" th:field="*{meterNumber}" placeholder="Enter Meter Number" required>
+            <p class="errorField" th:if="${#fields.hasErrors('meterNumber')}" th:errors="*{meterNumber}"></p>
+
+
+            <label>Meter Holder Name</label>
+            <input type="text" th:field="*{holderName}" placeholder="Enter Customer Name" required>
+            <p class="errorField" th:if="${#fields.hasErrors('holderName')}" th:errors="*{holderName}"></p>
+
+            <label>Month</label>
+            <select th:field="*{month}" required>
+                <option value="">-- Select Month --</option>
+                <option value="January">January</option>
+                <option value="February">February</option>
+                <option value="March">March</option>
+                <option value="April">April</option>
+                <option value="May">May</option>
+                <option value="June">June</option>
+                <option value="July">July</option>
+                <option value="August">August</option>
+                <option value="September">September</option>
+                <option value="October">October</option>
+                <option value="November">November</option>
+                <option value="December">December</option>
+            </select>
+            <p class="errorField" th:if="${#fields.hasErrors('month')}" th:errors="*{month}"></p>
+
+            <label>Year</label>
+            <input type="number" th:field="*{year}" placeholder="Enter bill year" required>
+            <p class="errorField" th:if="${#fields.hasErrors('year')}" th:errors="*{year}"></p>
+
+            <label>Units Consumed</label>
+            <input type="number" th:field="*{unit}" placeholder="Enter Units Consumed" required>
+            <p class="errorField" th:if="${#fields.hasErrors('unit')}" th:errors="*{unit}"></p>
+
+            <button type="submit">Calculate Amount</button>
+        </form>
+
+        <form th:action="@{/bill-payNow}" th:object="${meterReading}" method="post">
+            <th:block th:if="${calculateSuccess == 'calculateSuccess'}">
+                <label>Unit Amount</label>
+                <input type="number" th:field="*{unitAmount}" placeholder="Per unit amount" readonly>
+
+                <label>GST Amount</label>
+                <input type="number" th:field="*{gst}" placeholder="GST Amount" readonly>
+
+                <label>Total Bill Amount</label>
+                <input type="text" th:field="*{amount}" placeholder="Auto calculated" readonly>
+
+                <button type="submit">Pay Now</button>
+            </th:block>
+
+            <p class="note">
+                💡 Bill amount will be calculated automatically based on units
+            </p>
+
+        </form>
+    </div>
+
+    <style>
+
+        .errorField {
+            color: red;
+            font-size: small;
+        }
+
+        .toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            color: white;
+            border-radius: 6px;
+            font-size: 16px;
+            animation: fade 3s forwards;
+        }
+
+        .success {
+            background: green;
+        }
+
+        .error {
+            background: red;
+        }
+
+        @keyframes fade {
+            0% {opacity:1;}
+            80% {opacity:1;}
+            100% {opacity:0;}
+        }
+
+
+        .meter-container {
+            width: 500px;
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+        }
+
+        .meter-container h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #0b3d91;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-top: 12px;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 10px;
+            margin-top: 6px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: #0b3d91;
+        }
+
+        button {
+            margin-top: 20px;
+            width: 100%;
+            padding: 12px;
+            background: #0b3d91;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #1f5fd1;
+        }
+
+        .note {
+            margin-top: 10px;
+            font-size: 12px;
+            color: #555;
+            text-align: center;
+        }
+    </style>
+
+</div>
+</body>
+</html>

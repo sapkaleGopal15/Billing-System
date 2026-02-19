@@ -1,0 +1,81 @@
+
+<div th:fragment="footer">
+
+<footer class="footer">
+    <div class="footer-container">
+
+        <div class="footer-box">
+            <h3>Electricity Billing System</h3>
+            <p>
+                Smart electricity billing management system to track usage
+                and manage customers efficiently.
+            </p>
+        </div>
+
+        <div class="footer-box">
+            <h3>Quick Links</h3>
+            <ul>
+                <li><a th:href="@{/}">Home</a></li>
+                <li><a th:href="@{/meter-reading}">Generate Bill</a></li>
+                <li><a th:href="@{/customers}">Customers</a></li>
+                <li><a th:href="@{/payment-history}">Payments</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-box">
+            <h3>Contact</h3>
+            <p>📍 Machale, Chopda, Jalgaon, Maharashtra</p>
+            <p>📞 +91 74980 50364</p>
+            <p>✉ sapkalegopal8806@gmail.com</p>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        © 2026 Electricity Billing System
+    </div>
+</footer>
+
+<style>
+    .footer {
+        background-color: #0f172a;
+        color: #e5e7eb;
+        padding-top: 40px;
+    }
+
+    .footer-container {
+        width: 90%;
+        max-width: 1200px;
+        margin: auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 30px;
+    }
+
+    .footer-box h3 {
+        color: #38bdf8;
+        margin-bottom: 15px;
+    }
+
+    .footer-box ul {
+        list-style: none;
+    }
+
+    .footer-box ul li {
+        margin-bottom: 10px;
+    }
+
+    .footer-box ul li a {
+        color: #e5e7eb;
+        text-decoration: none;
+    }
+
+    .footer-bottom {
+        text-align: center;
+        margin-top: 30px;
+        padding: 15px 0;
+        background-color: #020617;
+    }
+</style>
+
+</div>

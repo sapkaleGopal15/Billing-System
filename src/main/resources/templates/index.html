@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <link rel="stylesheet" th:href="@{'Style.css'}">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>⚡ Billing</h2>
+    <a th:href="@{/}">Dashboard</a>
+    <a th:href="@{/add-customer}">Add Customer</a>
+    <a th:href="@{/customers}">View Customers</a>
+    <a th:href="@{/meter-reading}">Meter Reading</a>
+    <a th:href="@{/payment-history}">Payment History</a>
+</div>
+
+<div class="content">
+    <div class="dashboard">
+
+    <h1 class="page-title">⚡ Electricity Billing Dashboard</h1>
+
+    <!-- ===== Stats Cards ===== -->
+    <div class="stats-grid">
+
+        <div class="stat-card blue">
+            <h3>Total Customers</h3>
+            <p>128</p>
+        </div>
+
+        <div class="stat-card green">
+            <h3>Paid Bills</h3>
+            <p>92</p>
+        </div>
+
+        <div class="stat-card orange">
+            <h3>Pending Bills</h3>
+            <p>36</p>
+        </div>
+
+        <div class="stat-card purple">
+            <h3>Total Collection</h3>
+            <p>₹ 2,45,600</p>
+        </div>
+
+    </div>
+
+    <!-- ===== Recent Activity ===== -->
+    <div class="card">
+        <h2>🧾 Recent Payments</h2>
+
+        <table>
+            <tr>
+                <th>Customer</th>
+                <th>Meter</th>
+                <th>Amount</th>
+                <th>Status</th>
+            </tr>
+
+            <tr>
+                <td>Ramesh Patil</td>
+                <td>MT1001</td>
+                <td>₹1350</td>
+                <td class="paid">Paid</td>
+            </tr>
+
+            <tr>
+                <td>Sunita More</td>
+                <td>MT1002</td>
+                <td>₹1650</td>
+                <td class="pending">Pending</td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- ===== Quick Actions ===== -->
+    <div class="quick-actions">
+
+        <a th:href="@{/add-customer}" class="action-btn">➕ Add Customer</a>
+        <a th:href="@{/meter-reading}" class="action-btn">🧾 Add Meter Reading</a>
+        <a th:href="@{/payment-history}" class="action-btn">💳 View Payments</a>
+
+    </div>
+
+</div>
+
+</div>
+
+</body>
+</html>

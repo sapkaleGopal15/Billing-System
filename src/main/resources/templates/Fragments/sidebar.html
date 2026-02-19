@@ -1,0 +1,31 @@
+
+<div th:fragment="sidebar">
+    <div class="sidebar">
+        <h2>⚡ Billing</h2>
+        <a th:href="@{/}">Dashboard</a>
+        <a th:href="@{/add-customer}">Add Customer</a>
+        <a th:href="@{/customers}">View Customers</a>
+        <a th:href="@{/meter-reading}">Meter Reading</a>
+        <a th:href="@{/payment-history}">Payment History</a>
+    </div>
+
+    <style>
+        .sidebar h2 {
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .sidebar a {
+            display: block;
+            color: white;
+            text-decoration: none;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 10px;
+        }
+
+        .sidebar a:hover {
+            background: #1f5fd1;
+        }
+    </style>
+</div>

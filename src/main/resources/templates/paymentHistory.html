@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en"
+    xmlns:th="http://www.thymeleaf.org"
+    th:replace="~{parent :: base(~{::#content}, ~{::title})}">
+<head>
+    <meta charset="UTF-8">
+    <title>Electricity Billing System - Payment History</title>
+    
+</head>
+<body>
+<div id="content">
+<div class="container">
+    <h2>Customer Payment History</h2>
+
+    <div class="search-box">
+        <i class="fa fa-search"></i>
+        <input type="text" id="searchInput" placeholder="Search customer...">
+    </div>
+
+    <table>
+        <thead>
+        <tr>
+            <th>Sr No.</th>
+            <th>Customer Name</th>
+            <th>Meter Number</th>
+            <th>Bill Month</th>
+            <th>Units Consumed</th>
+            <th>Unit Amount</th>
+            <th>Total Amount (₹)</th>
+            <th>Payment Date</th>
+            <th>Payment Mode</th>
+            <th>Receipt</th>
+            <th>Status</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="bill, b : ${paymentBills}">
+            <td th:text="${b.count}"></td>
+            <td th:text="${bill.holderName}"></td>
+            <td th:text="${bill.meterNumber}"></td>
+            <td>[[${bill.month}]] [[${bill.year}]]</td>
+            <td th:text="${bill.unit}"></td>
+            <td>₹[[${bill.unitAmount}]]</td>
+            <td>₹[[${bill.amount}]]</td>
+            <td>
+                <th:block th:if="${bill.paymentStatus == 'Paid'}">[[${bill.paymentDate}]]</th:block>
+                <th:block th:unless="${bill.paymentStatus == 'Paid'}">-</th:block>
+            </td>
+            <td>
+                <th:block th:if="${bill.paymentStatus == 'Paid'}">[[${bill.paymentMode}]]</th:block>
+                <th:block th:unless="${bill.paymentStatus == 'Paid'}">-</th:block>
+            </td>
+            <td>
+                <th:block th:if="${bill.paymentStatus == 'Paid'}">
+                    <a th:href="@{/download-invoice/{id}(id=${bill.id})}">download</a>
+                </th:block>
+                <th:block th:unless="${bill.paymentStatus == 'Paid'}">-</th:block>
+            </td>
+            <td class="paid">
+                <th:block th:if="${bill.paymentStatus == 'Paid'}">Paid</th:block>
+                <th:block th:unless="${bill.paymentStatus == 'Paid'}"><span style="color: red;">Pending</span></th:block>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+
+
+    <p id="noData" style="display:none; text-align:center; color:#dc2626; margin-top:15px;">
+        No payment record found
+    </p>
+
+
+</div>
+
+<style>
+
+    .search-box {
+    margin-left: 317px;
+    max-width: 320px;
+    margin-bottom: 15px;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 10px 14px;
+    border-radius: 8px;
+    border: 2px solid #cbd5e1;
+    font-size: 14px;
+    outline: none;
+}
+
+.search-box input:focus {
+    border-color: #2563eb;
+}
+
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #eef2f3;
+        }
+
+        .container {
+            width: 100%;
+            margin: 30px auto;
+            background: #fff;
+            padding: 20px;
+            border-radius: 6px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ccc;
+            text-align: center;
+        }
+
+        th {
+            background-color: #007bff;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        tr:hover {
+            background-color: #d9edf7;
+        }
+
+        .paid {
+            color: green;
+            font-weight: bold;
+        }
+
+        .pending {
+            color: red;
+            font-weight: bold;
+        }
+    </style>
+
+    <script>
+        
+document.getElementById("searchInput").addEventListener("keyup", function () {
+
+    let filter = this.value.toLowerCase();
+    let rows = document.querySelectorAll("table tbody tr");
+    let visibleCount = 0;
+
+    rows.forEach(row => {
+        let rowText = row.innerText.toLowerCase();
+
+        if (rowText.includes(filter)) {
+            row.style.display = "";
+            visibleCount++;
+        } else {
+            row.style.display = "none";
+        }
+    });
+
+    document.getElementById("noData").style.display =
+        visibleCount === 0 ? "block" : "none";
+});
+</script>
+
+</div>
+</body>
+</html>

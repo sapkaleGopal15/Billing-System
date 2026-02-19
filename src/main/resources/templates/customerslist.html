@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{parent :: base(~{::#content}, ~{::title})}">
+
+<head>
+    <title>Customers List</title>
+
+    <!-- Icons -->
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+</head>
+
+<body>
+<div id="content">
+    <!-- ✅ Success Message -->
+    <div th:if="${successMsg}"
+        class="toast success"
+        th:text="${successMsg}">
+    </div>
+
+    <!-- ❌ Error Message -->
+    <div th:if="${errorMsg}"
+        class="toast error"
+        th:text="${errorMsg}">
+    </div>
+
+    <div class="card">
+
+        <!-- Header -->
+        <div class="card-header">
+            <h2><i class="fa-solid fa-users"></i> Customers List</h2>
+
+            <div class="search-box">
+                <i class="fa fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Search customer...">
+            </div>
+        </div>
+
+        <!-- Table -->
+        <table>
+            <thead>
+            <tr>
+                <th>Sr</th>
+                <th>Name</th>
+                <th>Meter No</th>
+                <th>Mobile</th>
+                <th>Address</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+
+            <tbody id="customerTable">
+            <tr th:each="c, com : ${customers}">
+                <td th:text="${com.count}"></td>
+                <td th:text="${c.name}"></td>
+                <td th:text="${c.meterNumber}"></td>
+                <td th:text="${c.contact}"></td>
+                <td th:text="${c.address + ', ' + c.village + ', ' + c.subDistrict + ', ' + c.district + ', ' + c.pincode}"></td>
+                <td class="actions">
+                    <a class="edit" th:href="@{/edit-customer/{id}(id=${c.id})}">
+                        <i class="fa fa-pen">Edit</i>
+                    </a>
+                    <a class="delete"
+                       th:href="@{/delete-customer/{id}(id=${c.id})}"
+                       onclick="return confirm('Delete this customer?')">
+                        <i class="fa fa-trash">Delete</i>
+                    </a>
+                </td>
+            </tr>
+
+            <!-- Empty state -->
+            <tr th:if="${#lists.isEmpty(customers)}">
+                <td colspan="6" class="empty">
+                    😕 No customers found
+                </td>
+            </tr>
+            </tbody>
+        </table>
+        <p id="noResult" class="no-result">❌ Customer not found</p>
+
+    </div>
+
+<script>
+    const searchInput = document.getElementById("searchInput");
+    const tableRows = document.querySelectorAll("#customerTable tr");
+    const noResult = document.getElementById("noResult");
+
+    searchInput.addEventListener("keyup", function () {
+        const searchValue = this.value.toLowerCase();
+        let visibleCount = 0;
+
+        tableRows.forEach(row => {
+            const rowText = row.textContent.toLowerCase();
+
+            if (rowText.includes(searchValue)) {
+                row.style.display = "";
+                visibleCount++;
+            } else {
+                row.style.display = "none";
+            }
+        });
+
+        // Show / hide "Customer not found"
+        if (visibleCount === 0 && searchValue !== "") {
+            noResult.style.display = "block";
+        } else {
+            noResult.style.display = "none";
+        }
+    });
+</script>
+
+
+
+    <style>
+
+        .toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            color: white;
+            border-radius: 6px;
+            font-size: 16px;
+            animation: fade 3s forwards;
+        }
+
+        .success {
+            background: green;
+        }
+
+        .error {
+            background: red;
+        }
+
+        @keyframes fade {
+            0% {opacity:1;}
+            80% {opacity:1;}
+            100% {opacity:0;}
+        }
+
+
+        
+        .no-result {
+            display: none;
+            margin-top: 15px;
+            text-align: center;
+            color: #dc2626;
+            font-weight: bold;
+            font-size: 15px;
+        }
+
+
+        /* Card */
+        .card {
+            width: 100%;
+            max-width: 1200px;
+            background: #ffffff;
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .card-header h2 {
+            color: #0b3d91;
+            font-size: 22px;
+        }
+
+        /* Search */
+        .search-box {
+            position: relative;
+            width: 260px;
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 10px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #777;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 10px 10px 10px 35px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        /* Table */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            overflow: hidden;
+            border-radius: 10px;
+        }
+
+        thead {
+            background: linear-gradient(90deg, #0b3d91, #1f5fd1);
+            color: white;
+        }
+
+        th, td {
+            padding: 14px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        tbody tr {
+            transition: all 0.2s ease;
+        }
+
+        tbody tr:hover {
+            background: #f1f5ff;
+            transform: scale(1.01);
+        }
+
+        /* Actions */
+        .actions a {
+            padding: 6px 10px;
+            margin: 0 4px;
+            border-radius: 6px;
+            font-size: 13px;
+            width: 100%;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .edit {
+            background: none;
+            color: blue;
+        }
+
+        .delete {
+            background: none;
+            color: red;
+        }
+
+        .edit:hover { background: blue; color: white;}
+        .delete:hover { background: #b91c1c; color: #ffffff; }
+
+        /* Empty state */
+        .empty {
+            text-align: center;
+            padding: 30px;
+            color: #777;
+        }
+    </style>
+
+</div>
+</body>
+</html>
